@@ -416,7 +416,11 @@ export default function OfferForm() {
         open={successOpen}
         onClose={() => {
           setSuccessOpen(false);
-          navigate(`/offers/${responseId?.id}`, { replace: true });
+          if (isEdit) {
+            navigate(-1);
+          } else {
+            navigate(`/offers/${responseId?.id}`, { replace: true });
+          }
         }}
       />
     </>
